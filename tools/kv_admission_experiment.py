@@ -126,6 +126,12 @@ def experiment(repo, model, output, repeats):
         after = [r["completion_text"] for r in rows if r["repeat"] == repeat and r["revision"] == "patched"]
         if before != after:
             raise RuntimeError(f"Greedy completion mismatch in repetition {repeat}")
+    if summary[0]["original_residents_after_outlier"] != [0] * repeats:
+        raise RuntimeError("The baseline did not reproduce loss of the warm working set")
+    if summary[1]["original_residents_after_outlier"] != [2] * repeats:
+        raise RuntimeError("The patch did not preserve both warm snapshots")
+    if summary[1]["evaluated_tokens"] >= summary[0]["evaluated_tokens"]:
+        raise RuntimeError("The patch did not reduce actual evaluation work")
     result = dict(
         baseline=subprocess.check_output(["git", "-C", str(repo), "rev-parse", "c4efd1b"], text=True).strip(),
         python=sys.version, platform=platform.platform(), runtime_version=llama_cpp.__version__,
@@ -134,7 +140,7 @@ def experiment(repo, model, output, repeats):
         n_ctx=512, n_threads=4, n_gpu_layers=0, repeats=repeats,
         identical_greedy_completions=True, rows=rows, summary=summary,
         limitations=[
-            "Real CPU llama.cpp inference; only the cache module comes from the candidate checkout.",
+            "Real CPU inference with the imported llama_cpp runtime and baseline/candidate cache source.",
             "Short synthetic code/SQL prompts, one tiny model, sequential requests; not a coding-quality benchmark.",
             "Evaluated tokens count actual Llama.eval input, including decode tokens, not API prompt-token accounting.",
             "Capacity uses existing native snapshot-byte accounting, not Python/NumPy/RSS footprint.",
