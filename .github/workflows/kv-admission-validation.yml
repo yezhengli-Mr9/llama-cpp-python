@@ -1,0 +1,62 @@
+name: KV snapshot admission validation
+
+on:
+  push:
+    branches:
+      - ci/cache-oversized-admission-20261212
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-model-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CMAKE_ARGS: >-
+        -DGGML_NATIVE=OFF -DGGML_AVX=OFF -DGGML_AVX2=OFF
+        -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX512=OFF
+        -DLLAMA_CURL=OFF
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build candidate package against its pinned native source
+        run: python -m pip install . pytest ruff
+      - name: Check changed Python files
+        run: |
+          python -m ruff check llama_cpp/llama_cache.py tests/test_llama_cache.py
+          python -m ruff format --check llama_cpp/llama_cache.py tests/test_llama_cache.py
+      - name: Require expected baseline regression failures
+        run: |
+          if python tools/kv_admission_experiment.py . --baseline > baseline.log 2>&1; then
+            cat baseline.log
+            exit 1
+          fi
+          cat baseline.log
+          grep -q '3 failed, 1 passed' baseline.log
+      - name: Run patched regressions
+        run: python tools/kv_admission_experiment.py .
+      - name: Download public tiny model
+        run: |
+          curl --fail --location --retry 3 \
+            https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories15M-q4_0.gguf \
+            --output /tmp/stories15M-q4_0.gguf
+      - name: Compare real inference before and after oversized admission
+        run: |
+          python tools/kv_admission_experiment.py . \
+            --model /tmp/stories15M-q4_0.gguf \
+            --output kv-admission-linux.json --repeats 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kv-admission-evidence
+          path: |
+            baseline.log
+            kv-admission-linux.json
+          if-no-files-found: error
