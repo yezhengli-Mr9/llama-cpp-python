@@ -1,0 +1,55 @@
+name: RAM cache linear eviction validation
+
+on:
+  push:
+    branches:
+      - ci/ram-cache-linear-eviction-20261217
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CMAKE_ARGS: >-
+        -DGGML_NATIVE=OFF -DGGML_AVX=OFF -DGGML_AVX2=OFF
+        -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX512=OFF
+        -DLLAMA_CURL=OFF
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build native CPU package and test dependencies
+        run: python -m pip install . pytest ruff
+      - name: Check changed Python files
+        run: |
+          python -m ruff check llama_cpp/llama_cache.py tests/test_ram_cache_eviction.py
+          python -m ruff format --check llama_cpp/llama_cache.py tests/test_ram_cache_eviction.py
+          python -m compileall -q llama_cpp/llama_cache.py tests/test_ram_cache_eviction.py
+      - name: Require baseline scaling regression
+        run: |
+          if python tools/kv_linear_experiment.py . --baseline-tests > baseline.log 2>&1; then
+            cat baseline.log
+            exit 1
+          fi
+          cat baseline.log
+          grep -q '2 failed, 1 passed' baseline.log
+      - name: Run patched regression tests
+        run: python -m pytest -q tests/test_ram_cache_eviction.py
+      - name: Run paired metadata benchmark and randomized equivalence checks
+        run: python tools/kv_linear_experiment.py . --output kv-linear-linux.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kv-linear-evidence
+          path: |
+            baseline.log
+            kv-linear-linux.json
+          if-no-files-found: error

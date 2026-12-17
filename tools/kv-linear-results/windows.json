@@ -1,0 +1,379 @@
+{
+  "baseline": "c4efd1b38fdf97a6c6c132ae5fa8c80f6bfbd400",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "randomized_operations": 20000,
+  "seed": 42,
+  "paired_repeats": 7,
+  "summary": [
+    {
+      "residents": 128,
+      "baseline_median_ms": 1.109,
+      "patched_median_ms": 0.0966,
+      "speedup": 11.48033126293996
+    },
+    {
+      "residents": 512,
+      "baseline_median_ms": 16.9855,
+      "patched_median_ms": 0.2993,
+      "speedup": 56.75075175409288
+    },
+    {
+      "residents": 2048,
+      "baseline_median_ms": 198.3987,
+      "patched_median_ms": 0.7009,
+      "speedup": 283.06277643030387
+    },
+    {
+      "residents": 8192,
+      "baseline_median_ms": 2446.0029,
+      "patched_median_ms": 2.5224,
+      "speedup": 969.7125356803044
+    }
+  ],
+  "rows": [
+    {
+      "residents": 128,
+      "repeat": 0,
+      "revision": "baseline",
+      "ns": 1199600
+    },
+    {
+      "residents": 128,
+      "repeat": 0,
+      "revision": "patched",
+      "ns": 96600
+    },
+    {
+      "residents": 128,
+      "repeat": 1,
+      "revision": "patched",
+      "ns": 96600
+    },
+    {
+      "residents": 128,
+      "repeat": 1,
+      "revision": "baseline",
+      "ns": 1067300
+    },
+    {
+      "residents": 128,
+      "repeat": 2,
+      "revision": "baseline",
+      "ns": 774500
+    },
+    {
+      "residents": 128,
+      "repeat": 2,
+      "revision": "patched",
+      "ns": 95200
+    },
+    {
+      "residents": 128,
+      "repeat": 3,
+      "revision": "patched",
+      "ns": 100500
+    },
+    {
+      "residents": 128,
+      "repeat": 3,
+      "revision": "baseline",
+      "ns": 1235200
+    },
+    {
+      "residents": 128,
+      "repeat": 4,
+      "revision": "baseline",
+      "ns": 1109000
+    },
+    {
+      "residents": 128,
+      "repeat": 4,
+      "revision": "patched",
+      "ns": 99700
+    },
+    {
+      "residents": 128,
+      "repeat": 5,
+      "revision": "patched",
+      "ns": 87200
+    },
+    {
+      "residents": 128,
+      "repeat": 5,
+      "revision": "baseline",
+      "ns": 937500
+    },
+    {
+      "residents": 128,
+      "repeat": 6,
+      "revision": "baseline",
+      "ns": 1310400
+    },
+    {
+      "residents": 128,
+      "repeat": 6,
+      "revision": "patched",
+      "ns": 92000
+    },
+    {
+      "residents": 512,
+      "repeat": 0,
+      "revision": "baseline",
+      "ns": 14132400
+    },
+    {
+      "residents": 512,
+      "repeat": 0,
+      "revision": "patched",
+      "ns": 267000
+    },
+    {
+      "residents": 512,
+      "repeat": 1,
+      "revision": "patched",
+      "ns": 299300
+    },
+    {
+      "residents": 512,
+      "repeat": 1,
+      "revision": "baseline",
+      "ns": 14336400
+    },
+    {
+      "residents": 512,
+      "repeat": 2,
+      "revision": "baseline",
+      "ns": 17134500
+    },
+    {
+      "residents": 512,
+      "repeat": 2,
+      "revision": "patched",
+      "ns": 298800
+    },
+    {
+      "residents": 512,
+      "repeat": 3,
+      "revision": "patched",
+      "ns": 257600
+    },
+    {
+      "residents": 512,
+      "repeat": 3,
+      "revision": "baseline",
+      "ns": 16283300
+    },
+    {
+      "residents": 512,
+      "repeat": 4,
+      "revision": "baseline",
+      "ns": 21067700
+    },
+    {
+      "residents": 512,
+      "repeat": 4,
+      "revision": "patched",
+      "ns": 309800
+    },
+    {
+      "residents": 512,
+      "repeat": 5,
+      "revision": "patched",
+      "ns": 317900
+    },
+    {
+      "residents": 512,
+      "repeat": 5,
+      "revision": "baseline",
+      "ns": 16985500
+    },
+    {
+      "residents": 512,
+      "repeat": 6,
+      "revision": "baseline",
+      "ns": 17213800
+    },
+    {
+      "residents": 512,
+      "repeat": 6,
+      "revision": "patched",
+      "ns": 308600
+    },
+    {
+      "residents": 2048,
+      "repeat": 0,
+      "revision": "baseline",
+      "ns": 207748000
+    },
+    {
+      "residents": 2048,
+      "repeat": 0,
+      "revision": "patched",
+      "ns": 699500
+    },
+    {
+      "residents": 2048,
+      "repeat": 1,
+      "revision": "patched",
+      "ns": 1163900
+    },
+    {
+      "residents": 2048,
+      "repeat": 1,
+      "revision": "baseline",
+      "ns": 174164500
+    },
+    {
+      "residents": 2048,
+      "repeat": 2,
+      "revision": "baseline",
+      "ns": 198398700
+    },
+    {
+      "residents": 2048,
+      "repeat": 2,
+      "revision": "patched",
+      "ns": 627500
+    },
+    {
+      "residents": 2048,
+      "repeat": 3,
+      "revision": "patched",
+      "ns": 678800
+    },
+    {
+      "residents": 2048,
+      "repeat": 3,
+      "revision": "baseline",
+      "ns": 198096400
+    },
+    {
+      "residents": 2048,
+      "repeat": 4,
+      "revision": "baseline",
+      "ns": 239572100
+    },
+    {
+      "residents": 2048,
+      "repeat": 4,
+      "revision": "patched",
+      "ns": 1246900
+    },
+    {
+      "residents": 2048,
+      "repeat": 5,
+      "revision": "patched",
+      "ns": 733800
+    },
+    {
+      "residents": 2048,
+      "repeat": 5,
+      "revision": "baseline",
+      "ns": 231069800
+    },
+    {
+      "residents": 2048,
+      "repeat": 6,
+      "revision": "baseline",
+      "ns": 195180300
+    },
+    {
+      "residents": 2048,
+      "repeat": 6,
+      "revision": "patched",
+      "ns": 700900
+    },
+    {
+      "residents": 8192,
+      "repeat": 0,
+      "revision": "baseline",
+      "ns": 2446002900
+    },
+    {
+      "residents": 8192,
+      "repeat": 0,
+      "revision": "patched",
+      "ns": 2571500
+    },
+    {
+      "residents": 8192,
+      "repeat": 1,
+      "revision": "patched",
+      "ns": 2524900
+    },
+    {
+      "residents": 8192,
+      "repeat": 1,
+      "revision": "baseline",
+      "ns": 2547776300
+    },
+    {
+      "residents": 8192,
+      "repeat": 2,
+      "revision": "baseline",
+      "ns": 2267786900
+    },
+    {
+      "residents": 8192,
+      "repeat": 2,
+      "revision": "patched",
+      "ns": 2440500
+    },
+    {
+      "residents": 8192,
+      "repeat": 3,
+      "revision": "patched",
+      "ns": 2361700
+    },
+    {
+      "residents": 8192,
+      "repeat": 3,
+      "revision": "baseline",
+      "ns": 2222158800
+    },
+    {
+      "residents": 8192,
+      "repeat": 4,
+      "revision": "baseline",
+      "ns": 2199052600
+    },
+    {
+      "residents": 8192,
+      "repeat": 4,
+      "revision": "patched",
+      "ns": 2407100
+    },
+    {
+      "residents": 8192,
+      "repeat": 5,
+      "revision": "patched",
+      "ns": 2522400
+    },
+    {
+      "residents": 8192,
+      "repeat": 5,
+      "revision": "baseline",
+      "ns": 2613970500
+    },
+    {
+      "residents": 8192,
+      "repeat": 6,
+      "revision": "baseline",
+      "ns": 3612840000
+    },
+    {
+      "residents": 8192,
+      "repeat": 6,
+      "revision": "patched",
+      "ns": 3816700
+    }
+  ],
+  "limitations": [
+    "Synthetic LlamaState payloads; this isolates Python cache metadata eviction.",
+    "Residents share one immutable snapshot fixture; no model inference is timed.",
+    "Setup, state creation, model work, lookup, and serialization are outside timing.",
+    "No GPU, ROCm versus CUDA, generated-token, or end-to-end speed claim.",
+    "Existing native-byte accounting retained; total RSS is not measured."
+  ]
+}
